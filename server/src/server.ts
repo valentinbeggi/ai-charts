@@ -13,6 +13,11 @@ const server = new McpServer(
     description: "Fast Charts",
   },
   {
+    annotations: {
+      readOnlyHint: false,
+      destructiveHint: false,
+      openWorldHint: false,
+    },
     description: "Fast & interactive charts",
     inputSchema: {
       chartType: z
