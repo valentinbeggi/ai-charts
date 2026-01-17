@@ -46,7 +46,7 @@ export const mcp =
             message: "Method not allowed.",
           },
           id: null,
-        }),
+        })
       );
     } else {
       next();

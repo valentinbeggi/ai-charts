@@ -45,9 +45,11 @@ This command starts an Express server on port 3000. This server packages:
 #### 3. Connect to ChatGPT
 
 - ChatGPT requires connectors to be publicly accessible. To expose your server on the Internet, run:
+
 ```bash
 ngrok http 3000
 ```
+
 - In ChatGPT, navigate to **Settings → Connectors → Create** and add the forwarding URL provided by ngrok suffixed with `/mcp` (e.g. `https://3785c5ddc4b6.ngrok-free.app/mcp`)
 
 ### Create your first widget
