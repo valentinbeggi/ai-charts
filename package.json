@@ -1,8 +1,8 @@
 {
-  "name": "charts-gpt",
+  "name": "ai-charts",
   "version": "0.0.1",
   "private": true,
-  "description": "Alpic MCP Server Template",
+  "description": "Fast Charts",
   "type": "module",
   "scripts": {
     "dev": "skybridge",
@@ -39,6 +39,6 @@
     "typescript": "^5.9.3"
   },
   "engines": {
-    "node": ">=24.13.0"
+    "node": ">=22.0.0"
   }
 }
