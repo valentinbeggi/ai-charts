@@ -9,6 +9,7 @@ import {
   Legend,
   Line,
   LineChart,
+  ResponsiveContainer,
   Tooltip,
   XAxis,
   YAxis,
@@ -95,34 +96,27 @@ function Chart() {
   }
 
   return (
-    <div style={{ padding: "50px", height: "600px" }}>
-      <ChartComponent
-        style={{
-          width: "100%",
-          maxWidth: "700px",
-          maxHeight: "70vh",
-          aspectRatio: 1.618,
-        }}
-        responsive
-        data={chartData}
-      >
-        <CartesianGrid strokeDasharray="3 3" />
-        <XAxis dataKey="name" />
-        <YAxis width="auto" tick={true} />
-        <Tooltip />
-        <Legend />
-        {dataSeries.map((series) => (
-          <DataSeriesComponent
-            key={series.dataKey}
-            dataKey={series.dataKey}
-            color={series.color}
-            isAnimationActive={isAnimationActive}
-            fill={series.color}
-            stroke={series.color}
-            fillOpacity={0.3}
-          />
-        ))}
-      </ChartComponent>
+    <div style={{ height: "400px" }}>
+      <ResponsiveContainer width="100%" height={400}>
+        <ChartComponent data={chartData}>
+          <CartesianGrid strokeDasharray="3 3" />
+          <XAxis dataKey="name" />
+          <YAxis />
+          <Tooltip />
+          <Legend />
+          {dataSeries.map((series) => (
+            <DataSeriesComponent
+              key={series.dataKey}
+              dataKey={series.dataKey}
+              color={series.color}
+              isAnimationActive={isAnimationActive}
+              fill={series.color}
+              stroke={series.color}
+              fillOpacity={0.3}
+            />
+          ))}
+        </ChartComponent>
+      </ResponsiveContainer>
     </div>
   );
 }

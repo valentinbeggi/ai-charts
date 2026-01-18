@@ -1,0 +1,30 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background with rounded corners -->
+  <rect width="64" height="64" rx="14" fill="url(#bgGradient)"/>
+  
+  <!-- Chart bars -->
+  <rect x="12" y="36" width="8" height="16" rx="2" fill="white" fill-opacity="0.9"/>
+  <rect x="24" y="24" width="8" height="28" rx="2" fill="white"/>
+  <rect x="36" y="30" width="8" height="22" rx="2" fill="white" fill-opacity="0.9"/>
+  <rect x="48" y="18" width="8" height="34" rx="2" fill="white"/>
+  
+  <!-- Trend line -->
+  <path d="M16 32 L28 22 L40 26 L52 14" stroke="url(#lineGradient)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Dot accents on trend line -->
+  <circle cx="16" cy="32" r="3" fill="#fff"/>
+  <circle cx="28" cy="22" r="3" fill="#fff"/>
+  <circle cx="40" cy="26" r="3" fill="#fff"/>
+  <circle cx="52" cy="14" r="3" fill="#fff"/>
+  
+  <defs>
+    <linearGradient id="bgGradient" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EF4444"/>
+      <stop offset="1" stop-color="#DC2626"/>
+    </linearGradient>
+    <linearGradient id="lineGradient" x1="16" y1="32" x2="52" y2="14" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FCD34D"/>
+      <stop offset="1" stop-color="#FBBF24"/>
+    </linearGradient>
+  </defs>
+</svg>
