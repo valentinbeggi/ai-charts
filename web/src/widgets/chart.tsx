@@ -6,9 +6,12 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
+  Cell,
   Legend,
   Line,
   LineChart,
+  Pie,
+  PieChart,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -21,7 +24,7 @@ import { generateDistinctColors, useToolInfo } from "../helpers";
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 const schema = {
   chartType: z
-    .enum(["bar", "line", "area"])
+    .enum(["bar", "line", "area", "pie"])
     .describe("The type of chart to create."),
   data: z
     .array(
@@ -58,13 +61,25 @@ const transformInputToChartData = (input: DataType) => {
   return chartData;
 };
 
+const transformInputIntoPieData = (input: DataType) => {
+  const pieData = [];
+
+  for (const item of input[0].values) {
+    pieData.push({ name: item.name, value: item.value });
+  }
+
+  return pieData;
+};
+
 function Chart() {
   const { input, output } = useToolInfo<"chart">();
   if (!output) {
     return <div>Shaking...</div>;
   }
 
-  const chartData = transformInputToChartData(input.data);
+  const chartData = input.chartType === "pie" ?
+    transformInputIntoPieData(input.data) :
+    transformInputToChartData(input.data);
 
   const isAnimationActive = true;
 
@@ -72,7 +87,9 @@ function Chart() {
     (key) => key !== "name"
   );
 
-  const colors = generateDistinctColors(dataSeriesKeys.length);
+  const numColors = input.chartType === "pie" ? chartData.length : dataSeriesKeys.length;
+
+  const colors = generateDistinctColors(numColors);
 
   const dataSeries = dataSeriesKeys.map((key, index) => ({
     dataKey: key,
@@ -93,28 +110,40 @@ function Chart() {
   } else if (input.chartType === "area") {
     ChartComponent = AreaChart;
     DataSeriesComponent = Area;
+  } else if (input.chartType === "pie") {
+    ChartComponent = PieChart;
+    DataSeriesComponent = Pie;
   }
 
   return (
     <div style={{ height: "400px" }}>
       <ResponsiveContainer width="100%" height={400}>
         <ChartComponent data={chartData}>
-          <CartesianGrid strokeDasharray="3 3" />
-          <XAxis dataKey="name" />
-          <YAxis />
+          {input.chartType !== "pie" && <CartesianGrid strokeDasharray="3 3" />}
+          {input.chartType !== "pie" && <XAxis dataKey="name" />}
+          {input.chartType !== "pie" && <YAxis />}
           <Tooltip />
           <Legend />
-          {dataSeries.map((series) => (
-            <DataSeriesComponent
-              key={series.dataKey}
-              dataKey={series.dataKey}
-              color={series.color}
-              isAnimationActive={isAnimationActive}
-              fill={series.color}
-              stroke={series.color}
-              fillOpacity={0.3}
-            />
-          ))}
+          {input.chartType !== "pie" &&
+            dataSeries.map((series) => (
+              <DataSeriesComponent
+                key={series.dataKey}
+                dataKey={series.dataKey}
+                color={series.color}
+                isAnimationActive={isAnimationActive}
+                fill={series.color}
+                stroke={series.color}
+                fillOpacity={0.3}
+              />
+            ))}
+
+          {input.chartType === "pie" && (
+            <Pie data={chartData} dataKey="value">
+              {chartData.map((_, index) => (
+                <Cell key={index} fill={colors[index]} />
+              ))}
+            </Pie>
+          )}
         </ChartComponent>
       </ResponsiveContainer>
     </div>

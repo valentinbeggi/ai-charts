@@ -21,7 +21,7 @@ const server = new McpServer(
     description: "Fast & interactive charts",
     inputSchema: {
       chartType: z
-        .enum(["bar", "line", "area"])
+        .enum(["bar", "line", "area", "pie"])
         .describe("The type of chart to create."),
       data: z
         .array(
@@ -29,24 +29,24 @@ const server = new McpServer(
             name: z
               .string()
               .describe(
-                "The X-axis label (e.g., '2014', '2015', 'January', 'Q1'). This is the category shown on the horizontal axis."
+                "For bar/line/area: The X-axis label (e.g., '2014', 'Q1'). For pie: The series name (e.g., 'Share (%)', 'Revenue') - pie charts have only ONE object in the data array."
               ),
             values: z.array(
               z.object({
                 name: z
                   .string()
                   .describe(
-                    "The legend/series name (e.g., 'GDP', 'Revenue', 'Sales'). This appears in the chart legend and groups bars/lines of the same color."
+                    "For bar/line/area: The legend/series name (e.g., 'GDP', 'Sales'). For pie: The slice label (e.g., 'Machinery', 'Vehicles', 'Pharmaceuticals')."
                   ),
                 value: z
                   .number()
-                  .describe("The numeric Y-axis value for this data point."),
+                  .describe("The numeric value for this data point."),
               })
             ),
           })
         )
         .describe(
-          "Array of data points. Each object represents one X-axis position with one or more series values. For a single series like 'Italy GDP over time', each object should have the year as 'name' and the series name in 'values[].name'."
+          "For bar/line/area: Array with multiple objects, each representing one X-axis position. For pie: Array with ONE object where 'name' is the metric name and 'values' contains all slices."
         ),
     },
   },
