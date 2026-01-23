@@ -1,7 +1,7 @@
-import path from "node:path";
-import { fileURLToPath } from "node:url";
 import cors from "cors";
 import express, { type Express } from "express";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { widgetsDevServer } from "skybridge/server";
 import type { ViteDevServer } from "vite";
 import { mcp } from "./middleware.js";
@@ -27,6 +27,7 @@ if (env === "production") {
 
   app.use("/assets", cors());
   app.use("/assets", express.static(path.join(__dirname, "assets")));
+  app.use("/public", express.static(path.join(__dirname, "public")));
 }
 
 app.listen(3000, (error) => {
