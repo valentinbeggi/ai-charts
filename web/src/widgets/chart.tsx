@@ -74,7 +74,54 @@ const transformInputIntoPieData = (input: DataType) => {
 function Chart() {
   const { input, output } = useToolInfo<"chart">();
   if (!output) {
-    return <div>Shaking...</div>;
+    return (
+      <div style={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        height: '400px',
+        gap: '20px'
+      }}>
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"
+          style={{
+            animation: 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite'
+          }}>
+          <style>{`
+            @keyframes pulse {
+              0%, 100% { opacity: 1; transform: scale(1); }
+              50% { opacity: 0.7; transform: scale(1.05); }
+            }
+            @keyframes slideUp {
+              0% { transform: translateY(0); }
+              50% { transform: translateY(-4px); }
+              100% { transform: translateY(0); }
+            }
+          `}</style>
+          <rect width="64" height="64" rx="14" fill="url(#bgGradient)"/>
+          <rect x="12" y="36" width="8" height="16" rx="2" fill="white" fillOpacity="0.9" style={{ animation: 'slideUp 1.5s ease-in-out infinite' }}/>
+          <rect x="24" y="24" width="8" height="28" rx="2" fill="white" style={{ animation: 'slideUp 1.5s ease-in-out 0.2s infinite' }}/>
+          <rect x="36" y="30" width="8" height="22" rx="2" fill="white" fillOpacity="0.9" style={{ animation: 'slideUp 1.5s ease-in-out 0.4s infinite' }}/>
+          <rect x="48" y="18" width="8" height="34" rx="2" fill="white" style={{ animation: 'slideUp 1.5s ease-in-out 0.6s infinite' }}/>
+          <path d="M16 32 L28 22 L40 26 L52 14" stroke="url(#lineGradient)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+          <circle cx="16" cy="32" r="3" fill="#fff"/>
+          <circle cx="28" cy="22" r="3" fill="#fff"/>
+          <circle cx="40" cy="26" r="3" fill="#fff"/>
+          <circle cx="52" cy="14" r="3" fill="#fff"/>
+          <defs>
+            <linearGradient id="bgGradient" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#EF4444"/>
+              <stop offset="1" stopColor="#DC2626"/>
+            </linearGradient>
+            <linearGradient id="lineGradient" x1="16" y1="32" x2="52" y2="14" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#FCD34D"/>
+              <stop offset="1" stopColor="#FBBF24"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div style={{ color: '#666', fontSize: '14px' }}>Loading chart...</div>
+      </div>
+    );
   }
 
   const chartData = input.chartType === "pie" ?
