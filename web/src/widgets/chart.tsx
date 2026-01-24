@@ -1,5 +1,6 @@
 import "@/index.css";
 
+import { useEffect, useState } from "react";
 import {
   Area,
   AreaChart,
@@ -71,8 +72,37 @@ const transformInputIntoPieData = (input: DataType) => {
   return pieData;
 };
 
+const funnyMessages = [
+  "Drawing chart...",
+  "Counting pixels...",
+  "Herding data points...",
+  "Teaching bars to stand straight...",
+  "Convincing pie slices to share...",
+  "Aligning the legends...",
+  "Calibrating the awesome meter...",
+  "Sharpening the data points...",
+  "Waking up the chart gnomes...",
+  "Polishing the bars...",
+  "Stretching the axes...",
+  "Summoning the tooltip spirits...",
+  "Mixing colors in the lab...",
+  "Bribing the rendering engine...",
+  "Almost there... probably...",
+];
+
 function Chart() {
   const { input, output } = useToolInfo<"chart">();
+  const [messageIndex, setMessageIndex] = useState(0);
+
+  useEffect(() => {
+    if (!output) {
+      const interval = setInterval(() => {
+        setMessageIndex((prev) => (prev + 1) % funnyMessages.length);
+      }, 1000);
+      return () => clearInterval(interval);
+    }
+  }, [output]);
+
   if (!output) {
     return (
       <div style={{
@@ -98,28 +128,28 @@ function Chart() {
               100% { transform: translateY(0); }
             }
           `}</style>
-          <rect width="64" height="64" rx="14" fill="url(#bgGradient)"/>
-          <rect x="12" y="36" width="8" height="16" rx="2" fill="white" fillOpacity="0.9" style={{ animation: 'slideUp 1.5s ease-in-out infinite' }}/>
-          <rect x="24" y="24" width="8" height="28" rx="2" fill="white" style={{ animation: 'slideUp 1.5s ease-in-out 0.2s infinite' }}/>
-          <rect x="36" y="30" width="8" height="22" rx="2" fill="white" fillOpacity="0.9" style={{ animation: 'slideUp 1.5s ease-in-out 0.4s infinite' }}/>
-          <rect x="48" y="18" width="8" height="34" rx="2" fill="white" style={{ animation: 'slideUp 1.5s ease-in-out 0.6s infinite' }}/>
-          <path d="M16 32 L28 22 L40 26 L52 14" stroke="url(#lineGradient)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
-          <circle cx="16" cy="32" r="3" fill="#fff"/>
-          <circle cx="28" cy="22" r="3" fill="#fff"/>
-          <circle cx="40" cy="26" r="3" fill="#fff"/>
-          <circle cx="52" cy="14" r="3" fill="#fff"/>
+          <rect width="64" height="64" rx="14" fill="url(#bgGradient)" />
+          <rect x="12" y="36" width="8" height="16" rx="2" fill="white" fillOpacity="0.9" style={{ animation: 'slideUp 1.5s ease-in-out infinite' }} />
+          <rect x="24" y="24" width="8" height="28" rx="2" fill="white" style={{ animation: 'slideUp 1.5s ease-in-out 0.2s infinite' }} />
+          <rect x="36" y="30" width="8" height="22" rx="2" fill="white" fillOpacity="0.9" style={{ animation: 'slideUp 1.5s ease-in-out 0.4s infinite' }} />
+          <rect x="48" y="18" width="8" height="34" rx="2" fill="white" style={{ animation: 'slideUp 1.5s ease-in-out 0.6s infinite' }} />
+          <path d="M16 32 L28 22 L40 26 L52 14" stroke="url(#lineGradient)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="16" cy="32" r="3" fill="#fff" />
+          <circle cx="28" cy="22" r="3" fill="#fff" />
+          <circle cx="40" cy="26" r="3" fill="#fff" />
+          <circle cx="52" cy="14" r="3" fill="#fff" />
           <defs>
             <linearGradient id="bgGradient" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#EF4444"/>
-              <stop offset="1" stopColor="#DC2626"/>
+              <stop stopColor="#EF4444" />
+              <stop offset="1" stopColor="#DC2626" />
             </linearGradient>
             <linearGradient id="lineGradient" x1="16" y1="32" x2="52" y2="14" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#FCD34D"/>
-              <stop offset="1" stopColor="#FBBF24"/>
+              <stop stopColor="#FCD34D" />
+              <stop offset="1" stopColor="#FBBF24" />
             </linearGradient>
           </defs>
         </svg>
-        <div style={{ color: '#666', fontSize: '14px' }}>Loading chart...</div>
+        <div style={{ color: '#666', fontSize: '14px' }}>{funnyMessages[messageIndex]}</div>
       </div>
     );
   }
