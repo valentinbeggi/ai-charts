@@ -90,6 +90,31 @@ const funnyMessages = [
   "Almost there... probably...",
 ];
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const CustomTooltip = ({ active, payload, label }: any) => {
+  if (active && payload && payload.length) {
+    const sortedPayload = [...payload].sort((a, b) => b.value - a.value);
+
+    return (
+      <div style={{
+        backgroundColor: 'white',
+        padding: '12px',
+        border: '1px solid #ccc',
+        borderRadius: '4px',
+        boxShadow: '0 2px 8px rgba(0,0,0,0.15)'
+      }}>
+        <p style={{ fontWeight: 'bold', marginBottom: '8px', color: '#333' }}>{label}</p>
+        {sortedPayload.map((entry, index) => (
+          <p key={index} style={{ margin: '4px 0', color: entry.color, fontSize: '14px' }}>
+            {entry.name}: {entry.value.toLocaleString()}
+          </p>
+        ))}
+      </div>
+    );
+  }
+  return null;
+};
+
 function Chart() {
   const { input, output } = useToolInfo<"chart">();
   const [messageIndex, setMessageIndex] = useState(0);
@@ -199,7 +224,7 @@ function Chart() {
           {input.chartType !== "pie" && <CartesianGrid strokeDasharray="3 3" />}
           {input.chartType !== "pie" && <XAxis dataKey="name" />}
           {input.chartType !== "pie" && <YAxis />}
-          <Tooltip />
+          <Tooltip content={<CustomTooltip />} />
           <Legend />
           {input.chartType !== "pie" &&
             dataSeries.map((series) => (
