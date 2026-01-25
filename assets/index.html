@@ -64,17 +64,38 @@
       }
 
       .chart-types {
-        display: flex;
-        gap: 15px;
-        flex-wrap: wrap;
-        justify-content: center;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-top: 30px;
       }
 
       .chart-type {
-        background: #f5f5f5;
-        padding: 12px 24px;
-        border-radius: 6px;
+        background: #f9f9f9;
+        padding: 20px;
+        border-radius: 8px;
+        text-align: center;
+      }
+
+      .chart-type h3 {
+        font-size: 1.1em;
+        margin-bottom: 15px;
         color: #333;
+      }
+
+      .chart-type img {
+        width: 100%;
+        height: auto;
+        border-radius: 6px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        margin-bottom: 15px;
+      }
+
+      .chart-type p {
+        font-style: italic;
+        color: #666;
+        font-size: 0.95em;
+        line-height: 1.5;
       }
 
       .examples {
@@ -110,27 +131,45 @@
   <body>
     <div class="container">
       <header>
-        <img src="./logo.svg" alt="Fast Charts Logo" class="logo" />
+        <img src="./images/logo.svg" alt="Fast Charts Logo" class="logo" />
         <h1>Fast Charts</h1>
-        <p class="tagline">Create interactive charts instantly with AI</p>
+        <p class="tagline">
+          Make ChatGPT draw beautiful and interactive charts quickly
+        </p>
       </header>
 
       <div class="section">
-        <h2>Supported Chart Types</h2>
+        <h2>Examples</h2>
         <div class="chart-types">
-          <div class="chart-type">Bar Charts</div>
-          <div class="chart-type">Line Charts</div>
-          <div class="chart-type">Area Charts</div>
-          <div class="chart-type">Pie Charts</div>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="examples">
-          <h2>Example Prompts</h2>
-          <p>"Show me a bar chart comparing quarterly sales"</p>
-          <p>"Create a line chart of GDP growth for Italy and Germany"</p>
-          <p>"Make a pie chart showing market share distribution"</p>
+          <div class="chart-type">
+            <img
+              src="./images/screenshots/bar-chart.png"
+              alt="Bar Chart Example"
+            />
+            <p>
+              "Average monthly sunshine of London, Lisbon, and Rome with @Fast
+              Charts"
+            </p>
+          </div>
+          <div class="chart-type">
+            <img
+              src="./images/screenshots/area-chart.png"
+              alt="Area Chart Example"
+            />
+            <p>
+              "Population growth of Paris since 1700 on the area chart with
+              @Fast Charts"
+            </p>
+          </div>
+          <div class="chart-type">
+            <img
+              src="./images/screenshots/pie-chart.png"
+              alt="Pie Chart Example"
+            />
+            <p>
+              "Exports products of Italy on the pie chart with @Fast Charts"
+            </p>
+          </div>
         </div>
       </div>
     </div>
@@ -138,8 +177,8 @@
     <footer>
       <p>&copy; 2026 Fast Charts</p>
       <div style="margin-top: 10px">
-        <a href="/public/privacy.html">Privacy Policy</a>
-        <a href="/public/terms.html">Terms of Service</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
       </div>
     </footer>
   </body>
