@@ -51,6 +51,8 @@ const server = new McpServer(
     },
   },
   async ({ chartType, data }) => {
+    console.log({ input: JSON.stringify({ chartType, data }, null, 2) });
+
     try {
       return {
         structuredContent: { chartType, data },
